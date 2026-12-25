@@ -1464,6 +1464,39 @@ body.en .date-summary-sub,body.en .ev-badge,body.en .ty-names,body.en .langToggl
   font-weight:700!important;
 }
 body.en .title,body.en .nm,body.en .ty-names{font-weight:700!important}
+
+/* 2026-12-25 23:46 feedback: ALL text (Hindi + English) in the calendar heart's red.
+   Heart gradient stops (HEART_SVG): #ff6b81 -> #d81b48 -> #980d2c.
+   Normal/small text uses deep end #980d2c (readable on pale floral bg + white halo);
+   shimmer headings use the full heart gradient left-to-right. Transparency unchanged.
+   White stays only on glossy pink buttons / selected pills / the 14 inside the heart / toast. */
+:root{
+  --heart:#d81b48;--heart-deep:#980d2c;--heart-light:#ff6b81;
+  --plum:#980d2c;--plum-soft:#b01238;--burgundy:#980d2c;
+  --mag:#d81b48;--mag-deep:#c21440;--gold:#c21440;
+  --rg:linear-gradient(105deg,#980d2c 0%,#d81b48 32%,#ff6b81 50%,#d81b48 68%,#980d2c 100%);
+}
+#opening{--rg:linear-gradient(100deg,#980d2c 0%,#d81b48 32%,#ff6b81 50%,#d81b48 68%,#980d2c 100%)}
+body{color:#980d2c}
+.om{color:#c21440}
+.veg-pill{color:#980d2c}
+.btn.ghost{color:#980d2c}
+.langToggle button{color:#980d2c}
+input[type=text],textarea{color:#980d2c}
+input[type=text]::placeholder,textarea::placeholder{color:rgba(152,13,44,.72);font-weight:700}
+/* readability exceptions: white on pink/dark controls and inside the heart */
+.btn,.btn.seal,.choice button.sel,.ev-badge,.toast,.langToggle button.on,.calCard td.heart-cell span{color:#fff}
+.btn.ghost{color:#980d2c}
+
+/* Hindi mode text bold too, matching English (all text bold everywhere) */
+body,body p,body span,body div,body label,body button,body a,
+body td,body th,body li,body input,body textarea,body select,
+body h2,body h3,body h4,body .title,body .nm,body .bigMantra,
+body .shloka,body .eyebrow,body .calTop,body .orn,body .dateLine,
+body .dateLine span,body .inv-date,body .inv-venue,body .date-summary-main,
+body .date-summary-sub,body .ev-badge,body .ty-names,body .langToggle button{
+  font-weight:700!important;
+}
 </style>
 </head>
 <body class="locked">
