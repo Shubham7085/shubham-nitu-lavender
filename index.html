@@ -589,6 +589,9 @@ body.en h1.hero-names{
   transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
 }
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(131,16,71,.42)}
+/* Add to Calendar: first tap must open the link (no hover/double-tap-zoom interception on touch) */
+#gcalBtn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(hover:none){#gcalBtn:hover{transform:none}}
 .btn:active{transform:scale(.97)}
 .btn.seal{
   width:100%;
@@ -1689,7 +1692,6 @@ body.lang-fade #opening .opening-frame{opacity:.15}
         <div class="count-status" id="countdownStatus" style="display:none"></div>
         <div class="btn-row">
           <a class="btn sm" id="gcalBtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shubham+%26+Nitu+Wedding&amp;dates=20270314T133000Z/20270314T193000Z&amp;details=With+the+blessings+of+Lord+Ganesha+and+elders%2C+you+are+cordially+invited+to+celebrate+the+wedding+of+Shubham+Kumar+Nagvanshi+%26+Neetu+Kumari.&amp;location=Narayan+Utsav+Hall%2C+Fatuha%2C+Patna%2C+Bihar">📅 &nbsp;कैलेंडर में जोड़ें</a>
-          <button type="button" class="btn ghost sm" id="icsBtn">↓ &nbsp;.ics डाउनलोड</button>
         </div>
       </div>
     </div>
@@ -2016,35 +2018,6 @@ function replayDoors() {
 backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 replayDoorBtn.addEventListener('click', replayDoors);
 
-/* Add to Calendar (.ics download for Apple / Google / Outlook) */
-icsBtn.addEventListener('click', () => {
-  const ics = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Shubham and Nitu Wedding//EN',
-    'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT',
-    'UID:shubham-nitu-wedding-2027@vercel.app',
-    'DTSTAMP:20261224T120000Z',
-    'DTSTART:20270314T133000Z',
-    'DTEND:20270314T193000Z',
-    'SUMMARY:Shubham & Nitu Wedding',
-    'LOCATION:Narayan Utsav Hall, Fatuha, Patna, Bihar',
-    'DESCRIPTION:With the blessings of Lord Ganesha and elders, you are cordially invited to celebrate the wedding of Shubham Kumar Nagvanshi & Neetu Kumari.',
-    'END:VEVENT',
-    'END:VCALENDAR'
-  ].join('\r\n');
-  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'Shubham-Nitu-Wedding-14-March-2027.ics';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-  showToast(window.LANG === 'en' ? 'Calendar file downloaded!' : 'कैलेंडर फ़ाइल डाउनलोड हो गई!');
-});
 
 /* Share Invitation (Web Share API with Copy Link fallback) */
 shareBtn.addEventListener('click', async () => {
@@ -2225,7 +2198,6 @@ const I18N_EN = {
   "मिनट": "Minutes",
   "सेकंड": "Seconds",
   "कैलेंडर में जोड़ें": "Add to Calendar",
-  ".ics डाउनलोड": "Download .ics",
   "11 से 14 मार्च • शुभ कार्यक्रम": "11–14 March • Celebrations",
   "उत्सव": "Celebrations",
   "11 मार्च": "11 March",
