@@ -1600,6 +1600,12 @@ body.tx-play #ganesh .inner{animation:txGaneshZoom 7.13s linear both}
 @keyframes txSparkBox{0%,26%{opacity:0}42%,76%{opacity:1}90%,100%{opacity:0}}
 @keyframes txGanesh{0%,31%{filter:brightness(.55)}83%,100%{filter:brightness(1)}}
 @keyframes txGaneshZoom{0%,31%{transform:scale(1.06)}83%,100%{transform:scale(1)}}
+/* ===== 2026-12-29 Smooth Hindi/English switch (no overlap / layout jump) ===== */
+/* Fade only the content, never the floral scene backgrounds (no blank flash) */
+.scene .inner{transition:opacity .24s ease}
+#opening .opening-frame{transition:opacity .24s ease}
+body.lang-fade .scene .inner{opacity:0}
+body.lang-fade #opening .opening-frame{opacity:.15}
 @media (prefers-reduced-motion:reduce){.tx-door,.tx-spill,.tx-wash,.tx-tap,.tx-sparkles{display:none!important}}
 </style>
 </head>
@@ -2352,7 +2358,56 @@ const TITLES = {
   en: 'Shubham & Neetu — Wedding | 14 March 2027'
 };
 
-function applyLang(lang) {
+let _langToken = 0;
+function _setLangPill(isEn) {
+  langHi.classList.toggle('on', !isEn);
+  langEn.classList.toggle('on', isEn);
+  langHi.setAttribute('aria-pressed', String(!isEn));
+  langEn.setAttribute('aria-pressed', String(isEn));
+}
+function applyLang(lang, instant) {
+  const target = lang === 'en' ? 'en' : 'hi';
+  if (window.LANG === target && !instant) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (instant || reduced || document.body.classList.contains('tx-play') || !window.LANG) {
+    _langToken++;
+    document.body.classList.remove('lang-fade');
+    _doApplyLang(target);
+    return;
+  }
+  /* Fade content out first, swap language while invisible, then fade back in:
+     no overlapping Hindi/English text and no visible layout jump. Rapid
+     repeated taps keep only the latest choice (token guard). */
+  _setLangPill(target === 'en');
+  const token = ++_langToken;
+  const anchor = _captureScrollAnchor();
+  document.body.classList.add('lang-fade');
+  setTimeout(() => {
+    if (token !== _langToken) return;
+    _doApplyLang(target);
+    _restoreScrollAnchor(anchor);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (token === _langToken) document.body.classList.remove('lang-fade');
+    }));
+  }, 250);
+}
+function _captureScrollAnchor() {
+  if (!document.body.classList.contains('opened')) return null;
+  const mid = window.scrollY + window.innerHeight / 2;
+  for (const sec of document.querySelectorAll('main.stage .scene')) {
+    const top = sec.offsetTop, h = sec.offsetHeight || 1;
+    if (mid >= top && mid < top + h) return { id: sec.id, frac: (window.scrollY - top) / h };
+  }
+  return null;
+}
+function _restoreScrollAnchor(a) {
+  if (!a) return;
+  const sec = document.getElementById(a.id);
+  if (!sec) return;
+  const y = sec.offsetTop + a.frac * (sec.offsetHeight || 1);
+  if (Math.abs(y - window.scrollY) > 2) window.scrollTo({ top: y, behavior: 'instant' });
+}
+function _doApplyLang(lang) {
   window.LANG = lang === 'en' ? 'en' : 'hi';
   const isEn = window.LANG === 'en';
   _origText.forEach((hi, node) => {
@@ -2364,10 +2419,7 @@ function applyLang(lang) {
   document.documentElement.lang = window.LANG;
   document.title = TITLES[window.LANG];
   document.body.classList.toggle('en', isEn);
-  langHi.classList.toggle('on', !isEn);
-  langEn.classList.toggle('on', isEn);
-  langHi.setAttribute('aria-pressed', String(!isEn));
-  langEn.setAttribute('aria-pressed', String(isEn));
+  _setLangPill(isEn);
   renderCalendar();
   updateRsvpHint();
   tick();
@@ -2377,7 +2429,7 @@ langHi.addEventListener('click', () => applyLang('hi'));
 langEn.addEventListener('click', () => applyLang('en'));
 
 _collect();
-applyLang(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'hi');
+applyLang(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'hi', true);
 </script>
 </body>
 </html>
