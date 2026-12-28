@@ -35,10 +35,10 @@ const CONFIG = {
   venueMapUrl: "https://maps.app.goo.gl/XrBopavi2D3zy7gh6?g_st=ac",
   phones: ["8544348149", "7488054643"],
   events: {
-    matkor:  { date: "गुरुवार • तृतीया", time: "", venue: "शुभ कार्यों का मंगल आरंभ", place: "" },
-    haldi:   { date: "शुक्रवार • चतुर्थी", time: "", venue: "हल्दी की पीली आभा, खुशियों का रंग", place: "" },
-    mehendi: { date: "शनिवार • पंचमी",   time: "", venue: "मेहंदी का रंग, संगीत की धुन और गिधारी की रौनक", place: "" },
-    wedding: { date: "रविवार • षष्ठी",    time: "", venue: "उसी रात्रि शुभ विवाह — नारायण उत्सव हॉल, फतुहा", place: "" }
+    matkor:  { date: "गुरुवार • तृतीया", time: "", venue: "शुभ कार्यों का मंगल आरंभ" },
+    haldi:   { date: "शुक्रवार • चतुर्थी", time: "", venue: "हल्दी की पीली आभा, खुशियों का रंग" },
+    mehendi: { date: "शनिवार • पंचमी",   time: "", venue: "मेहंदी का रंग, संगीत की धुन और गिधारी की रौनक" },
+    wedding: { date: "रविवार • षष्ठी",    time: "", venue: "उसी रात्रि शुभ विवाह — नारायण उत्सव हॉल, फतुहा" }
   }
 };
 </script>
@@ -1577,17 +1577,17 @@ body.en .tx-door-img{background-image:var(--oen)}
 @keyframes txTwinkle{from{opacity:.15;transform:translateY(6px) scale(.7)}to{opacity:1;transform:translateY(-14px) scale(1.15)}}
 body.tx-play #opening{background:transparent}
 body.tx-play .tx-door{opacity:1}
-body.tx-play .tx-l{animation:txDoorL 1.54s cubic-bezier(.33,1,.68,1) 1.1s both,txDoorGlow 3.56s linear both}
-body.tx-play .tx-r{animation:txDoorR 1.54s cubic-bezier(.33,1,.68,1) 1.1s both,txDoorGlow 3.56s linear both}
-body.tx-play .tx-door::after{animation:txEdge 1.54s ease-out 1.1s both}
-body.tx-play .opening-frame{animation:txFrameOut .06s linear 1.09s both}
-body.tx-play #opening::before{animation:txBeforeOut 0.7s ease 1.1s both}
-body.tx-play .tx-wash{animation:txWash 3.56s linear both}
-body.tx-play .tx-spill{animation:txSpill 3.56s linear both}
-body.tx-play .tx-tap{animation:txTap 3.56s linear both}
-body.tx-play .tx-sparkles{animation:txSparkBox 3.56s linear both}
-body.tx-play #ganesh{animation:txGanesh 3.56s linear both}
-body.tx-play #ganesh .inner{animation:txGaneshZoom 3.56s linear both}
+body.tx-play .tx-l{animation:txDoorL 3.07s cubic-bezier(.33,1,.68,1) 2.21s both,txDoorGlow 7.13s linear both}
+body.tx-play .tx-r{animation:txDoorR 3.07s cubic-bezier(.33,1,.68,1) 2.21s both,txDoorGlow 7.13s linear both}
+body.tx-play .tx-door::after{animation:txEdge 3.07s ease-out 2.21s both}
+body.tx-play .opening-frame{animation:txFrameOut .12s linear 2.18s both}
+body.tx-play #opening::before{animation:txBeforeOut 1.4s ease 2.21s both}
+body.tx-play .tx-wash{animation:txWash 7.13s linear both}
+body.tx-play .tx-spill{animation:txSpill 7.13s linear both}
+body.tx-play .tx-tap{animation:txTap 7.13s linear both}
+body.tx-play .tx-sparkles{animation:txSparkBox 7.13s linear both}
+body.tx-play #ganesh{animation:txGanesh 7.13s linear both}
+body.tx-play #ganesh .inner{animation:txGaneshZoom 7.13s linear both}
 @keyframes txDoorL{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 24px))}}
 @keyframes txDoorR{from{transform:translateX(0)}to{transform:translateX(calc(100% + 24px))}}
 @keyframes txDoorGlow{0%{filter:brightness(1)}36%{filter:brightness(1.2)}74%,100%{filter:brightness(.84) saturate(.92)}}
@@ -1607,23 +1607,6 @@ body.tx-play #ganesh .inner{animation:txGaneshZoom 3.56s linear both}
 body.lang-fade .scene .inner{opacity:0}
 body.lang-fade #opening .opening-frame{opacity:.15}
 @media (prefers-reduced-motion:reduce){.tx-door,.tx-spill,.tx-wash,.tx-tap,.tx-sparkles{display:none!important}}
-
-/* ===== 2026-12-29 Elder readability overrides (audit spec) ===== */
-.card,.calCard,.ev,.ev-footer,.veg-pill,.kids-box{background:rgba(255,250,253,.9)!important}
-.count-tile span,.ev-badge,.eyebrow,body.en .eyebrow,.calTop{font-size:14px!important}
-.ev p,body.en .ev p,.btn,.btn.sm,#rsvp label,.choice button,.checks label,.phone-chip,
-#rsvp input[type=text],#rsvp textarea{font-size:16px!important}
-.checks input{width:24px;height:24px}
-.langToggle button{min-height:44px}
-.phone-chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-.dots{display:none!important}
-/* Guest count selector */
-.guest-count{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 4px}
-.guest-count button{min-height:52px;font-size:18px;font-weight:700;border-radius:14px;cursor:pointer;
-  background:rgba(255,255,255,.75);color:#980d2c;border:1.5px solid rgba(181,132,42,.55);
-  box-shadow:0 2px 8px rgba(91,26,110,.15);-webkit-tap-highlight-color:transparent}
-.guest-count button.sel{background:linear-gradient(135deg,#b81b66,#831047);color:#fff;border-color:transparent}
-.guest-count-error{font-size:16px;font-weight:700;color:#c4002f;margin:6px 0 0}
 </style>
 </head>
 <body class="locked">
@@ -1662,7 +1645,7 @@ body.lang-fade #opening .opening-frame{opacity:.15}
         <div class="bigMantra">॥ श्री गणेशाय नमः ॥</div>
         <div class="orn" aria-hidden="true">✦</div>
         <p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
-        <p class="shloka">श्री गणेश जी एवं पूज्य बुजुर्गों के आशीर्वाद से,<br>हमारे परिवार में एक नए अध्याय का शुभ आरंभ हो रहा है।</p>
+        <p class="shloka">श्री गणेश जी एवं पूज्य बुजुर्गों के आशीर्वाद से,<br>हमारे नए जीवन का शुभ आरंभ हो रहा है।</p>
       </div>
     </div>
   </section>
@@ -1675,7 +1658,7 @@ body.lang-fade #opening .opening-frame{opacity:.15}
         <p><b>श्रीमती गीता देवी एवं श्री उपेंद्र नागवंशी</b><br><span class="sub">फतुहा, पटना</span><br>अपने प्रिय सुपुत्र के शुभ विवाह के पावन अवसर पर आपकी गरिमामयी उपस्थिति का सादर अनुरोध करते हैं —</p>
         <div class="orn" aria-hidden="true">❦</div>
         <div class="nm">शुभम कुमार नागवंशी</div>
-        <div class="orn">के संग</div>
+        <div class="orn">का शुभ विवाह</div>
         <div class="nm">नीतू कुमारी</div>
         <p>सुपुत्री — श्रीमती संगीता देवी एवं<br>श्री नरेश कुमार (लाल बाबू)</p>
         <div class="orn" aria-hidden="true">✦</div>
@@ -1705,7 +1688,8 @@ body.lang-fade #opening .opening-frame{opacity:.15}
         </div>
         <div class="count-status" id="countdownStatus" style="display:none"></div>
         <div class="btn-row">
-          <a class="btn sm" id="gcalBtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shubham+%26+Nitu+Wedding&amp;dates=20270314T133000Z/20270314T193000Z&amp;details=With+the+blessings+of+Lord+Ganesha+and+elders%2C+you+are+cordially+invited+to+celebrate+the+wedding+of+Shubham+Kumar+Nagvanshi+%26+Nitu+Kumari.&amp;location=Narayan+Utsav+Hall%2C+Fatuha%2C+Patna%2C+Bihar">📅 &nbsp;कैलेंडर में जोड़ें</a>
+          <a class="btn sm" id="gcalBtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shubham+%26+Nitu+Wedding&amp;dates=20270314T133000Z/20270314T193000Z&amp;details=With+the+blessings+of+Lord+Ganesha+and+elders%2C+you+are+cordially+invited+to+celebrate+the+wedding+of+Shubham+Kumar+Nagvanshi+%26+Neetu+Kumari.&amp;location=Narayan+Utsav+Hall%2C+Fatuha%2C+Patna%2C+Bihar">📅 &nbsp;कैलेंडर में जोड़ें</a>
+          <button type="button" class="btn ghost sm" id="icsBtn">↓ &nbsp;.ics डाउनलोड</button>
         </div>
       </div>
     </div>
@@ -1781,21 +1765,10 @@ body.lang-fade #opening .opening-frame{opacity:.15}
           <input type="text" id="rName" placeholder="अपना पूरा नाम लिखें" autocomplete="name" required>
           <label>क्या आप उपस्थित रहेंगे?</label>
           <div class="choice" role="group" aria-label="Attendance choice">
-            <button type="button" id="yesBtn" class="sel" aria-pressed="true">हाँ, ज़रूर आएँगे</button>
-            <button type="button" id="noBtn" aria-pressed="false">नहीं आ पाएँगे</button>
+            <button type="button" id="yesBtn" class="sel" aria-pressed="true">हाँ, आऊँगा/आऊँगी</button>
+            <button type="button" id="noBtn" aria-pressed="false">नहीं आ पाऊँगा/पाऊँगी</button>
           </div>
-          <div id="guestCountWrap">
-            <label id="guestCountLabel">कितने लोग आएँगे?</label>
-            <div class="guest-count" id="guestCount" role="group" aria-label="कितने लोग आएँगे?">
-              <button type="button" data-count="1" aria-pressed="false">1</button>
-              <button type="button" data-count="2" aria-pressed="false">2</button>
-              <button type="button" data-count="3" aria-pressed="false">3</button>
-              <button type="button" data-count="4" aria-pressed="false">4</button>
-              <button type="button" data-count="5+" aria-pressed="false">5+</button>
-            </div>
-            <p class="guest-count-error" id="guestCountError" role="alert" style="display:none"></p>
-          </div>
-          <label id="evCheckLabel">किन कार्यक्रमों में आएँगे?</label>
+          <label id="evCheckLabel">मैं इन कार्यक्रमों में आऊँगा/आऊँगी</label>
           <div class="checks" id="evChecks">
             <label><input type="checkbox" value="मटकोर पूजा (11 मार्च)"> <span>मटकोर पूजा</span></label>
             <label><input type="checkbox" value="मंडप छाजन • हल्दी (12 मार्च)"> <span>मंडप छाजन • हल्दी</span></label>
@@ -1856,7 +1829,7 @@ body.lang-fade #opening .opening-frame{opacity:.15}
         <p>गीता नागवंशी &nbsp;•&nbsp; उपेंद्र नागवंशी</p>
         <div class="kids-box">
           <h3>बाल आग्रह</h3>
-          <p>“हमारे भैया की शादी में ज़रूर-ज़रूर आना!”<br>— नैना, ज्योति एवं अन्तरा रानी</p>
+          <p>“मेरे भैया की शादी में ज़रूर-ज़रूर आना!”<br>— नैना, ज्योति एवं अन्तरा रानी</p>
         </div>
       </div>
 
@@ -1897,7 +1870,7 @@ if (CONFIG.venueMapUrl) mapBtn.href = CONFIG.venueMapUrl;
 /* Populate events from CONFIG (empty time/venue auto-hides) */
 document.querySelectorAll('[data-event]').forEach(el => {
   const e = CONFIG.events[el.dataset.event] || {};
-  el.innerHTML = [e.date, e.time, e.venue, e.place]
+  el.innerHTML = [e.date, e.time, e.venue]
     .filter(v => v && String(v).trim())
     .map(v => String(v).trim())
     .join('<br>');
@@ -1988,7 +1961,7 @@ function updateProgress() {
 }
 window.addEventListener('scroll', updateProgress, { passive: true });
 
-/* Opening Door Controller — diya-glow + royal-doors transition (halved, ~3.56s) */
+/* Opening Door Controller — approved diya-glow + royal-doors transition (0.7x, ~7.13s) */
 let openedOnce = false;
 let txTimer = null;
 (function buildTxSparkles() {
@@ -2026,12 +1999,9 @@ function openInvitation() {
     return;
   }
   document.body.classList.add('tx-play');
-  txTimer = setTimeout(finishOpen, 3560);
+  txTimer = setTimeout(finishOpen, 7130);
 }
-document.getElementById('opening').addEventListener('click', () => {
-  if (!openedOnce) openInvitation();
-  else if (document.body.classList.contains('tx-play')) finishOpen();
-});
+openBtn.addEventListener('click', openInvitation);
 
 function replayDoors() {
   openedOnce = false;
@@ -2046,12 +2016,42 @@ function replayDoors() {
 backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 replayDoorBtn.addEventListener('click', replayDoors);
 
+/* Add to Calendar (.ics download for Apple / Google / Outlook) */
+icsBtn.addEventListener('click', () => {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Shubham and Nitu Wedding//EN',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    'UID:shubham-nitu-wedding-2027@vercel.app',
+    'DTSTAMP:20261224T120000Z',
+    'DTSTART:20270314T133000Z',
+    'DTEND:20270314T193000Z',
+    'SUMMARY:Shubham & Nitu Wedding',
+    'LOCATION:Narayan Utsav Hall, Fatuha, Patna, Bihar',
+    'DESCRIPTION:With the blessings of Lord Ganesha and elders, you are cordially invited to celebrate the wedding of Shubham Kumar Nagvanshi & Neetu Kumari.',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Shubham-Nitu-Wedding-14-March-2027.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast(window.LANG === 'en' ? 'Calendar file downloaded!' : 'कैलेंडर फ़ाइल डाउनलोड हो गई!');
+});
+
 /* Share Invitation (Web Share API with Copy Link fallback) */
 shareBtn.addEventListener('click', async () => {
   const url = location.href.split('#')[0];
-  const title = window.LANG === 'en' ? 'Shubham & Nitu — Wedding Invitation' : 'शुभम एवं नीतू — शुभ विवाह निमंत्रण';
+  const title = window.LANG === 'en' ? 'Shubham & Neetu — Wedding Invitation' : 'शुभम एवं नीतू — शुभ विवाह निमंत्रण';
   const text = window.LANG === 'en'
-    ? 'You are cordially invited to the wedding of Shubham & Nitu on 14 March 2027 at Narayan Utsav Hall, Fatuha, Patna.'
+    ? 'You are cordially invited to the wedding of Shubham & Neetu on 14 March 2027 at Narayan Utsav Hall, Fatuha, Patna.'
     : 'शुभम एवं नीतू के शुभ विवाह (14 मार्च 2027, नारायण उत्सव हॉल, फतुहा, पटना) में सादर निमंत्रण।';
   if (navigator.share) {
     try { await navigator.share({ title, text, url }); return; } catch (_) {}
@@ -2066,33 +2066,12 @@ shareBtn.addEventListener('click', async () => {
 
 /* RSVP Handler — works both with & without WhatsApp number */
 let attending = true;
-let guestCount = '';
 let lastRsvpMessage = '';
 let lastRsvpState = '';
 const rsvpHint = document.getElementById('rsvpHint');
 const rDoneText = document.getElementById('rDoneText');
 const rDoneActions = document.getElementById('rDoneActions');
 const evChecks = document.getElementById('evChecks');
-const guestCountWrap = document.getElementById('guestCountWrap');
-const guestCountError = document.getElementById('guestCountError');
-function renderGuestCountError() {
-  if (guestCountError.style.display !== 'none') {
-    guestCountError.textContent = window.LANG === 'en'
-      ? 'Please select how many people will attend.'
-      : 'कृपया चुनें कि कितने लोग आएँगे।';
-  }
-}
-document.querySelectorAll('#guestCount button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    guestCount = btn.dataset.count;
-    document.querySelectorAll('#guestCount button').forEach(b => {
-      const on = b === btn;
-      b.classList.toggle('sel', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    guestCountError.style.display = 'none';
-  });
-});
 const evCheckLabel = document.getElementById('evCheckLabel');
 
 function renderRsvpStatus() {
@@ -2126,7 +2105,6 @@ function updateRsvpHint() {
     rsvpSend.textContent = isEn ? 'Send on WhatsApp' : 'व्हाट्सएप पर भेजें';
   }
   renderRsvpStatus();
-  renderGuestCountError();
 }
 
 yesBtn.addEventListener('click', () => {
@@ -2134,7 +2112,6 @@ yesBtn.addEventListener('click', () => {
   yesBtn.classList.add('sel'); yesBtn.setAttribute('aria-pressed', 'true');
   noBtn.classList.remove('sel'); noBtn.setAttribute('aria-pressed', 'false');
   evChecks.style.display = 'grid';
-  guestCountWrap.style.display = 'block';
   evCheckLabel.style.display = 'block';
 });
 noBtn.addEventListener('click', () => {
@@ -2142,8 +2119,6 @@ noBtn.addEventListener('click', () => {
   noBtn.classList.add('sel'); noBtn.setAttribute('aria-pressed', 'true');
   yesBtn.classList.remove('sel'); yesBtn.setAttribute('aria-pressed', 'false');
   evChecks.style.display = 'none';
-  guestCountWrap.style.display = 'none';
-  guestCountError.style.display = 'none';
   evCheckLabel.style.display = 'none';
 });
 
@@ -2158,12 +2133,6 @@ rsvpForm.addEventListener('submit', e => {
     renderRsvpStatus();
     return;
   }
-  if (attending && !guestCount) {
-    guestCountError.style.display = 'block';
-    renderGuestCountError();
-    guestCountWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    return;
-  }
   const checked = [...document.querySelectorAll('#evChecks input:checked')];
   if (attending && !checked.length) {
     rDone.style.display = 'block';
@@ -2176,8 +2145,8 @@ rsvpForm.addEventListener('submit', e => {
   const evListEn = attending ? checked.map(i => I18N_EN[i.value] || i.value).join(', ') : '';
   const wishes = rMsg.value.trim();
   const msg = window.LANG === 'en'
-    ? ('Hello! I am ' + nm + '. ' + (attending ? 'We will definitely attend the wedding.' : 'Sorry, we cannot attend the wedding.') + (attending && guestCount ? ' Total guests: ' + guestCount + '.' : '') + (evListEn ? ' Events: ' + evListEn + '.' : '') + (wishes ? ' Wishes: ' + wishes : ''))
-    : ('नमस्ते! मैं ' + nm + ' हूँ। ' + (attending ? 'हम शुभ विवाह में ज़रूर आएँगे।' : 'क्षमा करें, हम शुभ विवाह में नहीं आ पाएँगे।') + (attending && guestCount ? ' कुल ' + guestCount + ' लोग आएँगे।' : '') + (evListHi ? ' कार्यक्रम: ' + evListHi + '।' : '') + (wishes ? ' शुभकामनाएँ: ' + wishes : ''));
+    ? ('Hello! I am ' + nm + '. ' + (attending ? 'I will attend the wedding.' : 'Sorry, I cannot attend the wedding.') + (evListEn ? ' Events: ' + evListEn + '.' : '') + (wishes ? ' Wishes: ' + wishes : ''))
+    : ('नमस्ते! मैं ' + nm + ' हूँ। ' + (attending ? 'मैं शुभ विवाह में आऊँगा/आऊँगी।' : 'क्षमा करें, मैं शुभ विवाह में नहीं आ पाऊँगा/पाऊँगी।') + (evListHi ? ' कार्यक्रम: ' + evListHi + '।' : '') + (wishes ? ' शुभकामनाएँ: ' + wishes : ''));
   lastRsvpMessage = msg;
   rDone.style.display = 'block';
   if (CONFIG.whatsappNumber) {
@@ -2222,10 +2191,10 @@ window.LANG = 'hi';
 const I18N_EN = {
   "॥ श्री गणेशाय नमः ॥": "Shri Ganeshaya Namah",
   "शुभ विवाह": "The Wedding",
-  "शुभम एवं नीतू": "Shubham & Nitu",
+  "शुभम एवं नीतू": "Shubham & Neetu",
   "शुभम": "Shubham",
   "एवं": "&",
-  "नीतू": "Nitu",
+  "नीतू": "Neetu",
   "📍 फतुहा, पटना": "📍 Fatuha, Patna",
   "फतुहा, पटना": "Fatuha, Patna",
   "निमंत्रण खोलें": "Open Invitation",
@@ -2234,12 +2203,12 @@ const I18N_EN = {
   "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।": "Vakratunda Mahakaya, radiant as a million suns,",
   "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥": "O Lord, remove all obstacles from every endeavour, always.",
   "श्री गणेश जी एवं पूज्य बुजुर्गों के आशीर्वाद से,": "With the blessings of Lord Ganesha and our revered elders,",
-  "हमारे परिवार में एक नए अध्याय का शुभ आरंभ हो रहा है।": "a new chapter begins auspiciously in our family.",
+  "हमारे नए जीवन का शुभ आरंभ हो रहा है।": "our new life together begins auspiciously.",
   "श्रीमती गीता देवी एवं श्री उपेंद्र नागवंशी": "Mrs. Geeta Devi & Mr. Upendra Nagvanshi",
   "अपने प्रिय सुपुत्र के शुभ विवाह के पावन अवसर पर आपकी गरिमामयी उपस्थिति का सादर अनुरोध करते हैं —": "cordially request your gracious presence on the auspicious occasion of the wedding of their beloved son —",
   "शुभम कुमार नागवंशी": "Shubham Kumar Nagvanshi",
-  "के संग": "weds",
-  "नीतू कुमारी": "Nitu Kumari",
+  "का शुभ विवाह": "weds",
+  "नीतू कुमारी": "Neetu Kumari",
   "सुपुत्री — श्रीमती संगीता देवी एवं": "beloved daughter of Mrs. Sangeeta Devi &",
   "श्री नरेश कुमार (लाल बाबू)": "Mr. Naresh Kumar (Lal Babu)",
   "रविवार": "Sunday",
@@ -2256,6 +2225,7 @@ const I18N_EN = {
   "मिनट": "Minutes",
   "सेकंड": "Seconds",
   "कैलेंडर में जोड़ें": "Add to Calendar",
+  ".ics डाउनलोड": "Download .ics",
   "11 से 14 मार्च • शुभ कार्यक्रम": "11–14 March • Celebrations",
   "उत्सव": "Celebrations",
   "11 मार्च": "11 March",
@@ -2284,10 +2254,9 @@ const I18N_EN = {
   "कृपया शीघ्र उत्तर दें": "Kindly reply soon",
   "आपका नाम": "Your Name",
   "क्या आप उपस्थित रहेंगे?": "Will you be attending?",
-  "कितने लोग आएँगे?": "How many people will attend?",
-  "हाँ, ज़रूर आएँगे": "Yes, we will attend",
-  "नहीं आ पाएँगे": "No, we cannot attend",
-  "किन कार्यक्रमों में आएँगे?": "Which events will you attend?",
+  "हाँ, आऊँगा/आऊँगी": "Yes, I'll attend",
+  "नहीं आ पाऊँगा/पाऊँगी": "Can't make it",
+  "मैं इन कार्यक्रमों में आऊँगा/आऊँगी": "Events I will attend",
   "मंडप छाजन • हल्दी": "Mandap Chhajan • Haldi",
   "मेहंदी • संगीत • गिधारी": "Mehendi • Sangeet • Gidhari",
   "बारात • विवाह": "Baraat • Wedding",
@@ -2316,13 +2285,13 @@ const I18N_EN = {
   "गीता नागवंशी": "Geeta Nagvanshi",
   "उपेंद्र नागवंशी": "Upendra Nagvanshi",
   "बाल आग्रह": "A Child's Request",
-  "“हमारे भैया की शादी में ज़रूर-ज़रूर आना!”": "“You must come to our brother's wedding!”",
+  "“मेरे भैया की शादी में ज़रूर-ज़रूर आना!”": "“You must come to my brother's wedding!”",
   "— नैना, ज्योति एवं अन्तरा रानी": "— Naina, Jyoti & Antara Rani",
   "निमंत्रण साझा करें": "Share Invite",
   "फिर से देखें": "Back to Top",
   "दरवाज़े फिर खोलें": "Replay Doors",
   "श्री गणेश": "Lord Ganesha",
-  "शुभम एवं नीतू लोगो": "Shubham and Nitu logo",
+  "शुभम एवं नीतू लोगो": "Shubham and Neetu logo",
   "मंडप छाजन पूजा एवं हल्दी रस्म": "Mandap Chhajan Puja and Haldi ceremony",
   "मेहंदी, संगीत एवं गिधारी": "Mehendi, Sangeet and Gidhari",
   "बारात प्रस्थान एवं शुभ विवाह": "Baraat departure and wedding",
@@ -2386,7 +2355,7 @@ function renderCalendar() {
 
 const TITLES = {
   hi: 'शुभम एवं नीतू — शुभ विवाह | 14 मार्च 2027',
-  en: 'Shubham & Nitu — Wedding | 14 March 2027'
+  en: 'Shubham & Neetu — Wedding | 14 March 2027'
 };
 
 let _langToken = 0;
