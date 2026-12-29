@@ -1659,8 +1659,8 @@ body.lang-fade #opening .opening-frame{opacity:.15}
 @media (max-height:780px){#guestIntro .gi-card{top:6.5%;padding-top:24px}#guestIntro .gi-sn{width:76%}}
 /* ===== Reference 9.8 match: tall reference frame, dynamic text only ===== */
 #guestIntro .gi-veil{opacity:0}
-#guestIntro.play .gi-veil{opacity:.32}
-#guestIntro.play .gi-wash{opacity:.22}
+#guestIntro.play .gi-veil{opacity:.16}
+#guestIntro.play .gi-wash{opacity:.10}
 #guestIntro .gi-card{outline:none;top:25.6%;width:min(70vw,312px);padding:0;background:none;border:none;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 #guestIntro .gi-card::before{display:none}
 #guestIntro .gi-line1{font-family:'Noto Serif Devanagari',serif;font-size:clamp(22px,5.9vw,26px);font-weight:500;line-height:1.45;color:#5d0d72;letter-spacing:.2px;text-shadow:0 1px 0 rgba(255,255,255,.65)}
@@ -1673,8 +1673,17 @@ body.lang-fade #opening .opening-frame{opacity:.15}
 #guestIntro .gi-mute{width:46px;height:46px;top:calc(12px + env(safe-area-inset-top));left:12px;background:rgba(255,250,255,.22)}
 @media (max-height:780px){#guestIntro .gi-card{top:24.6%}#guestIntro .gi-enter{top:79.3%}}
 /* Intro message safe zone: always fully above the SN logo */
-#guestIntro .gi-card{width:min(54vw,220px);max-height:17.2dvh;overflow:visible}
+/* Polish 29 Dec: balanced vertical rhythm text -> logo -> names -> button
+   (text moved down + widened/enlarged so card middle is not empty,
+   petals behind text for readability) */
+#guestIntro .gi-card{top:29.1%;width:min(61vw,254px);max-height:19dvh;overflow:visible}
+#guestIntro .gi-line1{font-size:clamp(23px,6.2vw,27.5px);line-height:1.42}
+#guestIntro .gi-line2{margin-top:17px;font-size:clamp(18.5px,5.15vw,22px);line-height:1.68}
 #guestIntro .gi-line1,#guestIntro .gi-line2{overflow-wrap:break-word}
+#guestIntro .gi-petals{z-index:1}
+#guestIntro .gi-petal{animation-name:giFallSoft}
+@keyframes giFallSoft{0%{transform:translate3d(0,-5vh,0) rotate(0deg) scale(.82);opacity:0}8%{opacity:.5}50%{transform:translate3d(4vw,52vh,0) rotate(210deg) scale(.82)}92%{opacity:.45}100%{transform:translate3d(-2vw,108vh,0) rotate(390deg) scale(.82);opacity:0}}
+@media (max-height:780px){#guestIntro .gi-card{top:28.1%}}
 
 
 </style>
@@ -2514,22 +2523,28 @@ applyLang(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'hi
         l1=box.querySelector('.gi-line1'),
         l2=box.querySelector('.gi-line2');
     if(!card||!l1||!l2)return;
+    /* Measure in final position: entrance transform translateY(30px)
+       otherwise makes auto-fit shrink the text unnecessarily,
+       leaving a big empty gap above the logo. */
+    var _tr=card.style.transform,_tn=card.style.transition;
+    card.style.transition='none';card.style.transform='translate(-50%,0) scale(1)';
     l1.style.fontSize='';l2.style.fontSize='';l2.style.marginTop='';
     var b1=parseFloat(getComputedStyle(l1).fontSize),
         b2=parseFloat(getComputedStyle(l2).fontSize),
-        limit=window.innerHeight*0.428, scale=1;
+        limit=window.innerHeight*0.438, scale=1;
     for(var i=0;i<40;i++){
       var r=card.getBoundingClientRect(),wide=0;
       try{var rg=document.createRange();rg.selectNodeContents(l1);
         var rects=rg.getClientRects();
         for(var j=0;j<rects.length;j++)wide=Math.max(wide,rects[j].width);
       }catch(e){}
-      if(r.bottom<=limit&&wide<=r.width+2)break;
+      if(r.bottom<=limit&&wide<=r.width*0.94)break;
       scale*=0.96;
       l1.style.fontSize=(b1*scale)+'px';
       l2.style.fontSize=(b2*scale)+'px';
-      l2.style.marginTop=(12*scale)+'px';
+      l2.style.marginTop=(17*scale)+'px';
     }
+    card.style.transform=_tr;card.style.transition=_tn;
   }
   giFit();
   window.addEventListener('resize',giFit);
