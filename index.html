@@ -1672,13 +1672,16 @@ body.lang-fade #opening .opening-frame{opacity:.15}
 #guestIntro .gi-enter:active{transform:scale(.98)}
 #guestIntro .gi-mute{width:46px;height:46px;top:calc(12px + env(safe-area-inset-top));left:12px;background:rgba(255,250,255,.22)}
 @media (max-height:780px){#guestIntro .gi-card{top:24.6%}#guestIntro .gi-enter{top:79.3%}}
+/* Intro message safe zone: always fully above the SN logo */
+#guestIntro .gi-card{width:min(54vw,220px);max-height:17.2dvh;overflow:visible}
+#guestIntro .gi-line1,#guestIntro .gi-line2{overflow-wrap:break-word}
 
 
 </style>
 </head>
 <body class="locked">
 <!-- ===== Personalized Guest Invitation (Cinematic Entry, ?name= only) ===== -->
-<div id="guestIntro" role="dialog" aria-label="Personalized Invitation">
+<div id="guestIntro" class="notranslate" translate="no" lang="hi" data-no-i18n role="dialog" aria-label="Personalized Invitation">
   <div class="gi-vista" aria-hidden="true"></div>
   <div class="gi-veil" aria-hidden="true"></div>
   <div class="gi-card">
@@ -2377,10 +2380,11 @@ function _collect() {
   let n;
   while ((n = w.nextNode())) {
     if (n.parentElement && /SCRIPT|STYLE/.test(n.parentElement.tagName)) continue;
-    if (n.parentElement && n.parentElement.closest('#langHi,#langEn')) continue;
+    if (n.parentElement && n.parentElement.closest('#langHi,#langEn,#guestIntro,[data-no-i18n]')) continue;
     if (!_origText.has(n)) _origText.set(n, n.nodeValue);
   }
   document.querySelectorAll('[placeholder],[alt],[aria-label]').forEach(el => {
+    if (el.closest('#guestIntro,[data-no-i18n]')) return;
     ['placeholder', 'alt', 'aria-label'].forEach(attr => {
       if (el.hasAttribute(attr)) _origAttr.push({ el, attr, val: el.getAttribute(attr) });
     });
@@ -2502,10 +2506,34 @@ applyLang(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'hi
 (function(){
   var box=document.getElementById('guestIntro');
   if(!box||!box.classList.contains('on'))return;
-  /* Keep intro Hindi text out of the site language translator */
-  try{var w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),tn;
-    while((tn=w.nextNode())){if(window._origText)_origText.delete(tn);}
-  }catch(e){}
+  /* Intro message always stays Hindi: exempt from site translator
+     (see _collect) and from browser auto-translate (translate=no).
+     Auto-fit: shrink message until it sits fully above the SN logo. */
+  function giFit(){
+    var card=box.querySelector('.gi-card'),
+        l1=box.querySelector('.gi-line1'),
+        l2=box.querySelector('.gi-line2');
+    if(!card||!l1||!l2)return;
+    l1.style.fontSize='';l2.style.fontSize='';l2.style.marginTop='';
+    var b1=parseFloat(getComputedStyle(l1).fontSize),
+        b2=parseFloat(getComputedStyle(l2).fontSize),
+        limit=window.innerHeight*0.428, scale=1;
+    for(var i=0;i<40;i++){
+      var r=card.getBoundingClientRect(),wide=0;
+      try{var rg=document.createRange();rg.selectNodeContents(l1);
+        var rects=rg.getClientRects();
+        for(var j=0;j<rects.length;j++)wide=Math.max(wide,rects[j].width);
+      }catch(e){}
+      if(r.bottom<=limit&&wide<=r.width+2)break;
+      scale*=0.96;
+      l1.style.fontSize=(b1*scale)+'px';
+      l2.style.fontSize=(b2*scale)+'px';
+      l2.style.marginTop=(12*scale)+'px';
+    }
+  }
+  giFit();
+  window.addEventListener('resize',giFit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(giFit);
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* petals */
   if(!reduced){var pc=document.getElementById('giPetals');
