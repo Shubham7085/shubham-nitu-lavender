@@ -1,1 +1,16 @@
-{"buildCommand":"cat og.b64.* | base64 -d > og-image.jpg","outputDirectory":".","framework":null}
+{
+  "buildCommand": "mkdir -p assets && cat og.b64.* | base64 -d > og-image.jpg && for f in src/*.b64; do n=$(basename \"$f\" .b64); base64 -d \"$f\" > \"assets/$n.webp\"; done",
+  "outputDirectory": ".",
+  "framework": null,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
