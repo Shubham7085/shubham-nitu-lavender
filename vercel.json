@@ -1,5 +1,5 @@
 {
-  "buildCommand": "mkdir -p assets && cat og.b64.* | base64 -d > og-image.jpg && for f in src/*.b64; do n=$(basename \"$f\" .b64); base64 -d \"$f\" > \"assets/$n.webp\"; done",
+  "buildCommand": "mkdir -p assets && cat og.b64.* | base64 -d > og-image.jpg && for f in src/*.b64; do n=$(basename \"$f\" .b64); case \"$n\" in *.png) base64 -d \"$f\" > \"assets/$n\";; *) base64 -d \"$f\" > \"assets/$n.webp\";; esac; done",
   "outputDirectory": ".",
   "framework": null,
   "headers": [
